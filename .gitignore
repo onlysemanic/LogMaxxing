@@ -1,0 +1,8 @@
+/.venv/
+/.config/
+__pycache__/
+/logs/
+/logs-encrypted/
+/logmaxxing.db
+/logmaxxing.db-*
+*Zone.Identifier*

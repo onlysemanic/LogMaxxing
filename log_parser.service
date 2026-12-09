@@ -1,0 +1,6 @@
+[Unit]
+Description=LogMaxxing report
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash "%Y/log_parser.sh"

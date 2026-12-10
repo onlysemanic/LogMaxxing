@@ -56,7 +56,7 @@ Lad terminalen stå åben, mens API'et kører.
 
 ### 5. Se loghændelserne i Swagger UI
 
-1. Åbn [Swagger UI](http://127.0.0.1:8000/docs) i din foretrukne browser.
+1. Åben [Swagger UI](http://127.0.0.1:8000/docs) i din foretrukne browser.
 2. Tryk på **Authorize**, indtast din API-adgangskode, og bekræft.
 3. Vent ca. 15 sekunder, så timeren kan nå at starte logparseren.
 4. Vælg **GET `/incidents`**, tryk på **Try it out**, og vælg **Execute**.

@@ -37,7 +37,7 @@ def require_login(password: str | None = Depends(security)):
         except (OSError, ValueError):
             raise HTTPException(
                 status_code=503,
-                detail="API authentication is not configured correctly.",
+                detail="API-authentication is not configured correctly.",
             ) from None
 
     # Denne sektion svarer med 401, hvis adgangskoden mangler eller er ugyldig.

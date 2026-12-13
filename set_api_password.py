@@ -16,7 +16,7 @@ if not password.isascii() or not 1 <= len(password) <= 50:
 password_hash = hash_password(password)
 
 # Denne sektion fjerner adgang for gruppe og andre på filer og mapper, som scriptet opretter, og opretter ".config", hvis mappen mangler.
-os.umask(0o077)
+os.umask(0o077) # Dette er en Linux-kommando.
 hash_file.parent.mkdir(parents=True, exist_ok=True)
 
 # Denne sektion gemmer hashen i en ny fil. Tilstanden "x" forhindrer overskrivning, hvis filen allerede findes.

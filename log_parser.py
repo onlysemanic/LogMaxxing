@@ -143,7 +143,7 @@ for log_file in log_files:
                 fields = request_parts[2].split()
                 status_code = fields[0] if fields else ""
 
-                # Denne sektion kræver, at statuskoden består af tre cifre.
+                # Denne sektion kræver, at statuskoden består af tre cifre. - Ikke nødvendig, men er forklarbar.
                 if len(status_code) != 3 or not status_code.isdecimal():
                     print(f"{apache_access_log.name}, line {line_number}: Invalid HTTP status code.")
                     continue
@@ -182,8 +182,8 @@ for log_file in log_files:
                     continue
 
                 # Denne sektion henter logkoden og gør feltet klar til regelkontrollen.
-                log_code_field = parts[1] + "]"
                 log_code = parts[1][1:]
+                log_code_field = parts[1] + "]"
                 username = None
                 trigger = None
 

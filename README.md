@@ -40,7 +40,7 @@ Vælg din egen adgangskode til loglageret, når terminalen viser `Password:`. In
 ```bash
 source .venv/bin/activate
 mkdir -p logs
-gocryptfs ./logs-encrypted ./logs
+gocryptfs ./logs-encrypted ./logs # Denne kommando åbner "logs".
 ```
 
 Indtast den adgangskode, du valgte til loglageret. Når lageret er åbent, kan du lægge de `.txt`-logfiler, du vil behandle, i `logs`.
@@ -56,20 +56,20 @@ Lad terminalen stå åben, mens API'et kører.
 
 ### 5. Se loghændelserne i Swagger UI
 
-1. Åben [Swagger UI](http://127.0.0.1:8000/docs) i din foretrukne browser.
+1. Åben (http://127.0.0.1:8000/docs) i din foretrukne browser.
 2. Tryk på **Authorize**, indtast din API-adgangskode, og bekræft.
 3. Vent ca. 15 sekunder, så timeren kan nå at starte logparseren.
 4. Vælg **GET `/incidents`**, tryk på **Try it out**, og vælg **Execute**.
 
-Når du får statuskode `200 OK`, viser Swagger UI en JSON-liste med de behandlede hændelser. Nye `.txt`-logfiler i `logs` bliver behandlet ved næste planlagte kørsel. Tryk på **Execute** igen for at se de nye hændelser.
+Når du får statuskode `200`, viser Swagger UI en JSON-liste med de behandlede hændelser. Nye `.txt`-logfiler i `logs` bliver behandlet ved næste planlagte kørsel. Tryk på **Execute** igen for at se de nye hændelser.
 
 ### EKSTRA – Stop LogMaxxing og lås loglageret
 
-Tryk `Ctrl+C` i terminalen. Stop derefter timeren og lås loglageret.
+Tryk `CTRL+C` i terminalen. Stop derefter timeren og lås loglageret.
 
 ```bash
 systemctl --user stop log_parser.timer
-fusermount3 -u logs
+fusermount3 -u logs # Denne kommando låser "logs".
 ```
 
 Mens loglageret er åbent, kan programmer med adgang til `logs` læse de rå logfiler i klartekst. Ved at låse lageret, når du er færdig, begrænser du den tid, hvor oplysningerne er læsbare.
